@@ -1,0 +1,33 @@
+:root {
+  /* Color Palette */
+  --color-wine: #762b3c;
+  --color-wine-deep: #5c1f2e;
+  --color-wine-soft: #9c5260;
+  --color-ink: #512c35;
+  --color-ink-muted: #7a4650;
+  --color-gold: #b89a61;
+  --color-gold-light: #d8c398;
+  --color-gold-deep: #9a7740;
+  --color-ivory: #fffaf4;
+  --color-blush: #faebe9;
+  --color-pink-ambient: #ead5d8;
+  --color-rose-border: #c99da3;
+
+  /* Typography */
+  --font-script: 'Great Vibes', cursive;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-arabic: 'Amiri', 'Cormorant Garamond', serif;
+
+  /* Shadows */
+  --shadow-card:
+    0 24px 60px -15px rgba(90, 41, 53, 0.16),
+    0 6px 20px -4px rgba(90, 41, 53, 0.08);
+  --shadow-envelope: 0 22px 32px -10px rgba(90, 41, 53, 0.22);
+  --shadow-btn: 0 6px 18px rgba(103, 44, 59, 0.22);
+  --shadow-btn-hover: 0 10px 24px rgba(103, 44, 59, 0.3);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-paper: cubic-bezier(0.65, 0, 0.35, 1);
+}
