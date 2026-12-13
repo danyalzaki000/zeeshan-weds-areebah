@@ -41,8 +41,6 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onNext }) => {
             {couple.groomFull}
           </span>
           <span>{couple.groomRelation}</span>
-          <br />
-          <span>{couple.groomAddress}</span>
 
           <div className="my-1.5 italic text-[#b89a61] text-[15px] sm:text-[17px]">with</div>
 
@@ -50,8 +48,6 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onNext }) => {
             <CursiveName text={couple.brideFull} />
           </span>
           <span>{couple.brideRelation}</span>
-          <br />
-          <span>{couple.brideAddress}</span>
         </div>
       </RevealItem>
 

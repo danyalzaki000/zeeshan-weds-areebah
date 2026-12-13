@@ -21,10 +21,8 @@ export const INVITATION_DATA = {
     brideShort: 'Areebah',
     groomFull: 'Zeeshan Neyaz',
     groomRelation: 's/o SK. SARJU',
-    groomAddress: '2, Pemantle Street, Kolkata 700016',
     brideFull: 'Areebah Ahmed',
     brideRelation: 'D/o Mushtaque Ahmed',
-    brideAddress: 'Palm Avenue, Kolkata 700019',
   },
   bismillahArabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
   cover: {
