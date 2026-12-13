@@ -5,6 +5,7 @@ import { BackdropWatermark } from './components/BotanicalMotifs';
 import { AmbientPetals } from './components/AmbientPetals';
 import { StationeryFrame } from './components/StationeryFrame';
 import { ChapterSweepTransition } from './components/ChapterSweepTransition';
+import { BackgroundMusic } from './components/BackgroundMusic';
 import { CoverPage } from './pages/CoverPage';
 import { WelcomePage } from './pages/WelcomePage';
 import { NikahPage } from './pages/NikahPage';
@@ -101,6 +102,9 @@ export const App: React.FC = () => {
 
         {/* Rose petals from all directions on initial cover load + gentle ambient drift */}
         <AmbientPetals showCoverBurst={currentScreen === 'cover'} />
+
+        {/* Background instrumental music (loops 0:00 – 1:05) */}
+        <BackgroundMusic />
 
         {/* 3-second left-to-right "N & T" transition from Cover to Welcome */}
         <ChapterSweepTransition active={sweepingToWelcome} />
