@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boris Brejcha — The Last Dance | Kolkata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Syncopate:wght@700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: #030408;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 768 x 1024 exact poster canvas matching the reference image */
+    .poster {
+      position: relative;
+      width: 768px;
+      height: 1024px;
+      overflow: hidden;
+      background-color: #030408;
+      background-image: url('boris-bg.jpg');
+      background-size: 768px 1024px;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    /* Top & bottom dark scrims to match target contrast behind logos and typography */
+    .poster::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(3, 4, 8, 0.62) 0%,
+          rgba(3, 4, 8, 0.18) 9%,
+          rgba(3, 4, 8, 0) 18%,
+          rgba(3, 4, 8, 0) 50%,
+          rgba(3, 4, 8, 0.52) 64%,
+          rgba(3, 4, 8, 0.80) 80%,
+          rgba(3, 4, 8, 0.94) 100%
+        );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Bottom logo slot */
+    .logo-slot--bottom {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 3;
+      width: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-slot--bottom img {
+      width: 100%;
+      height: auto;
+      display: block;
+      mix-blend-mode: screen;
+    }
+
+    /* Main content block anchored in the lower half */
+    .content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 604px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* BORIS BREJCHA headline */
+    .artist-title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .artist-title .line {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 58px;
+      line-height: 0.94;
+      letter-spacing: 0.03em;
+      transform: scaleX(1.48);
+      transform-origin: center;
+      white-space: nowrap;
+    }
+
+    .artist-title .line--first {
+      margin-bottom: 4px;
+    }
+
+    /* THE LAST DANCE subtitle */
+    .subtitle {
+      margin-top: 15px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 13.5px;
+      line-height: 1;
+      letter-spacing: 0.62em;
+      padding-left: 0.62em;
+      text-transform: uppercase;
+      color: #f0f0f3;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    /* Event details 3-column grid */
+    .event-details {
+      margin-top: 28px;
+      width: 550px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr 1px 1fr;
+      align-items: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .detail-primary {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .detail-secondary {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e4e4e8;
+    }
+
+    .detail-divider {
+      width: 1px;
+      height: 36px;
+      background-color: rgba(255, 255, 255, 0.58);
+    }
+
+    /* BOOK YOUR TICKETS CTA Button */
+    .cta-button {
+      margin-top: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 378px;
+      height: 52px;
+      border-radius: 9999px;
+      border: 1.8px solid #ff2e2e;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(105, 8, 12, 0.65) 0%,
+        rgba(38, 3, 6, 0.85) 100%
+      );
+      box-shadow:
+        0 0 12px rgba(255, 26, 26, 0.85),
+        0 0 28px rgba(255, 16, 16, 0.45),
+        inset 0 0 12px rgba(255, 36, 36, 0.35);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 16px rgba(255, 36, 36, 0.95),
+        0 0 36px rgba(255, 20, 20, 0.65),
+        inset 0 0 16px rgba(255, 45, 45, 0.45);
+    }
+
+    .cta-button:active {
+      transform: translateY(0);
+    }
+
+    .cta-arrow {
+      width: 26px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* HIGH-TECH MINIMAL tagline */
+    .genre-tagline {
+      margin-top: 22px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: 0.48em;
+      padding-left: 0.48em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.86);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="Boris Brejcha — The Last Dance Event Poster">
+    <!-- Main Typography & Interactive CTA -->
+    <section class="content">
+      <h1 class="artist-title">
+        <span class="line line--first">BORIS</span>
+        <span class="line line--second">BREJCHA</span>
+      </h1>
+
+      <p class="subtitle">THE&nbsp;&nbsp;LAST&nbsp;&nbsp;DANCE</p>
+
+      <div class="event-details">
+        <div class="detail-item">
+          <span class="detail-primary">20TH DEC</span>
+          <span class="detail-secondary">SUNDAY</span>
+        </div>
+
+        <div class="detail-divider" aria-hidden="true"></div>
+
+        <div class="detail-item">
+          <span class="detail-primary">4:00 PM</span>
+          <span class="detail-secondary">ONWARDS</span>
+        </div>
+
+        <div class="detail-divider" aria-hidden="true"></div>
+
+        <div class="detail-item">
+          <span class="detail-primary">AQUATICA</span>
+          <span class="detail-secondary">KOLKATA</span>
+        </div>
+      </div>
+
+      <a href="#book-tickets" class="cta-button">
+        <span>BOOK YOUR TICKETS</span>
+        <svg
+          class="cta-arrow"
+          viewBox="0 0 28 18"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 9H25M25 9L18 2.5M25 9L18 15.5"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+
+      <p class="genre-tagline">HIGH-TECH&nbsp;&nbsp;MINIMAL</p>
+    </section>
+
+    <!-- Bottom Logo -->
+    <div class="logo-slot--bottom">
+      <img src="jmd-logo.png" alt="JMD Events and Experiences" />
+    </div>
+  </main>
+</body>
+</html>
